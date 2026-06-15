@@ -1,24 +1,17 @@
 cmake_minimum_required(VERSION 3.8)
 project(pi_serial_bridge)
-
 if(NOT CMAKE_CXX_STANDARD)
   set(CMAKE_CXX_STANDARD 17)
 endif()
-
+add_compile_options(-Wall -Wextra -Wpedantic -O3 -march=native)
 find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(sensor_msgs REQUIRED)
-
-add_executable(pi_sensors_publisher src/pi_sensors_publisher.cpp)
-
-# This macro automatically binds headers and libraries from ROS 2 dependencies
-ament_target_dependencies(pi_sensors_publisher
-  rclcpp
-  sensor_msgs
-)
-
-install(TARGETS pi_sensors_publisher
-  DESTINATION lib/${PROJECT_NAME}
-)
-
+find_package(nav_msgs REQUIRED)
+find_package(geometry_msgs REQUIRED)
+find_package(Eigen3 REQUIRED)
+include_directories(include ${Eigen3_INCLUDE_DIRS} /usr/include/eigen3)
+add_executable(pi_sensors_publisher src/pi_sensors_publisher.cpp src/serial_link.cpp src/ekf.cpp)
+ament_target_dependencies(pi_sensors_publisher rclcpp sensor_msgs nav_msgs geometry_msgs)
+install(TARGETS pi_sensors_publisher DESTINATION lib/${PROJECT_NAME})
 ament_package()
