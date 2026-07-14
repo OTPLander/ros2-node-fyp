@@ -13,3 +13,6 @@ This repository contains a high-performance ROS 2 C++ node developed for an Auto
 ```bash
 colcon build --packages-select pi_serial_bridge --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release
 source install/setup.bash
+
+## Test 2: Hardware Timing Profiling
+This branch contains the timing instrumentation for the EKF predict step, alongside the execution scripts and the 10,000-sample test results running directly on the Raspberry Pi.
